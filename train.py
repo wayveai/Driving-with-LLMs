@@ -124,7 +124,7 @@ def eval_distance(all_pred, all_label, label_name, pattern):
 
 def train(
     # model/data params
-    base_model: str = "decapoda-research/llama-7b-hf",  # the only required argument
+    base_model: str = "huggyllama/llama-7b",  # the only required argument
     data_path: str = "data/vqa_train_10k.pkl",
     # training hyperparams
     batch_size: int = 128,
@@ -192,7 +192,7 @@ def train(
 
     assert (
         base_model
-    ), "Please specify a --base_model, e.g. --base_model='decapoda-research/llama-7b-hf'"
+    ), "Please specify a --base_model, e.g. --base_model='huggyllama/llama-7b'"
     gradient_accumulation_steps = batch_size // micro_batch_size
 
     # Check if parameter passed or if set within environ
