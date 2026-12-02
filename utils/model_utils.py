@@ -10,7 +10,7 @@ from models.vector_lm import LlamaForCausalLMVectorInput, VectorLMWithLoRA
 
 def load_llama_tokenizer(base_model):
     tokenizer = LlamaTokenizer.from_pretrained(base_model)
-    # Fix the decapoda-research tokenizer bug
+    # Force the LLaMA special token ids (some community tokenizer conversions get them wrong)
     tokenizer.pad_token_id = 0
     tokenizer.bos_token_id = 1
     tokenizer.eos_token_id = 2
@@ -35,7 +35,7 @@ def default_generation_config(**kwargs):
 
 
 def load_model(
-    base_model: str = "decapoda-research/llama-7b-hf",  # the only required argument
+    base_model: str = "huggyllama/llama-7b",  # the only required argument
     lora_r: int = 8,
     lora_alpha: int = 16,
     lora_dropout: float = 0.05,
@@ -54,7 +54,7 @@ def load_model(
 
     assert (
         base_model
-    ), "Please specify a --base_model, e.g. --base_model='decapoda-research/llama-7b-hf'"
+    ), "Please specify a --base_model, e.g. --base_model='huggyllama/llama-7b'"
 
     # Initialize model
     llama_model = LlamaForCausalLMVectorInput.from_pretrained(
